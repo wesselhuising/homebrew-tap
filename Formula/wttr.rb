@@ -9,8 +9,8 @@ class Wttr < Formula
   license "MIT"
 
   # agentcron from this tap: frozen at the audited version (see Formula/agentcron.rb).
-  depends_on "wesselhuising/tap/agentcron"
   depends_on "python@3.13"
+  depends_on "wesselhuising/tap/agentcron"
 
   def install
     # Standard library only: the package is copied as is, nothing to build or download.
