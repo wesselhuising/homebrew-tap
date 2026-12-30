@@ -3,6 +3,7 @@
 Homebrew formulae for [wttr](https://github.com/wesselhuising/wttr).
 
 ```sh
+brew tap wesselhuising/tap && brew trust --tap wesselhuising/tap   # once: Homebrew refuses untrusted taps
 brew install wesselhuising/tap/wttr
 ```
 
