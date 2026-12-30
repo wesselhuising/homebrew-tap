@@ -8,8 +8,8 @@ class Wttr < Formula
   sha256 "4802d15a5e9ee69bf0fad89876dcd4b4cd5891a2bea46ec4a3d98f2a554233c0"
   license "MIT"
 
-  # agentcron comes from its own tap, which Homebrew no longer taps on its own for a
-  # dependency: install both in one line, see the caveats and the README.
+  # agentcron from this tap: frozen at the audited version (see Formula/agentcron.rb).
+  depends_on "wesselhuising/tap/agentcron"
   depends_on "python@3.13"
 
   def install
@@ -27,9 +27,8 @@ class Wttr < Formula
 
   def caveats
     <<~EOS
-      wttr runs on agentcron. If you do not have it yet:
-        brew install contractorkeith/tap/agentcron
-      Then install agentcron's service after wttr, so runs can find it:
+      wttr installed agentcron with it, pinned to the version wttr was audited against.
+      Start agentcron's service after wttr, so runs can find it:
         agentcron service install
     EOS
   end
