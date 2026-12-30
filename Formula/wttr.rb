@@ -4,8 +4,8 @@
 class Wttr < Formula
   desc "Terminal kanban over agentcron: schedules, live agent runs and tickets"
   homepage "https://github.com/wesselhuising/wttr"
-  url "https://github.com/wesselhuising/wttr/archive/refs/tags/v0.2.0.tar.gz"
-  sha256 "46b20388aed6498da6cf5470022a057ea978cd237b95b6e3f6b83710026456c6"
+  url "https://github.com/wesselhuising/wttr/archive/refs/tags/v0.3.0.tar.gz"
+  sha256 "0f5fb9cf318b9d2b7d5965b571416d28bba39cb6363c55bd23d75041cde676ea"
   license "MIT"
 
   # agentcron comes from its own tap, which Homebrew no longer taps on its own for a
