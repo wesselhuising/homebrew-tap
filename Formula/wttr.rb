@@ -4,8 +4,8 @@
 class Wttr < Formula
   desc "Terminal kanban over agentcron: schedules, live agent runs and tickets"
   homepage "https://github.com/wesselhuising/wttr"
-  url "https://github.com/wesselhuising/wttr/archive/refs/tags/v0.7.1.tar.gz"
-  sha256 "4802d15a5e9ee69bf0fad89876dcd4b4cd5891a2bea46ec4a3d98f2a554233c0"
+  url "https://github.com/wesselhuising/wttr/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "4fe8df70fd22d5b440cec4a26fb35a58af804849afca1315e473928803226675"
   license "MIT"
 
   # agentcron from this tap: frozen at the audited version (see Formula/agentcron.rb).
