@@ -35,10 +35,16 @@ jobs:
         if: steps.bump.outputs.tag != ''
         run: |
           eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-          brew tap-new --no-git local/test
-          cp Formula/wttr.rb "$(brew --repository local/test)/Formula/"
-          brew install --build-from-source local/test/wttr
-          brew test local/test/wttr
+          # The tap as users get it, with this run's Formula files on top: wttr depends on
+          # wesselhuising/tap/agentcron, so it has to be installed from this tap by name.
+          brew tap wesselhuising/tap
+          # What a first install says before the tap is trusted (shown in the log, may fail).
+          brew info wesselhuising/tap/agentcron || true
+          brew trust --tap wesselhuising/tap
+          cp Formula/*.rb "$(brew --repository wesselhuising/tap)/Formula/"
+          brew install --build-from-source wesselhuising/tap/wttr
+          brew test wesselhuising/tap/wttr
+          agentcron version
       - name: Commit it
         if: steps.bump.outputs.tag != ''
         run: |
