@@ -8,7 +8,8 @@ class Wttr < Formula
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "MIT"
 
-  depends_on "contractorkeith/tap/agentcron"
+  # agentcron comes from its own tap, which Homebrew no longer taps on its own for a
+  # dependency: install both in one line, see the caveats and the README.
   depends_on "python@3.13"
 
   def install
@@ -22,6 +23,15 @@ class Wttr < Formula
       from wttr.cli import main
       sys.exit(main())
     PYTHON
+  end
+
+  def caveats
+    <<~EOS
+      wttr runs on agentcron. If you do not have it yet:
+        brew install contractorkeith/tap/agentcron
+      Then install agentcron's service after wttr, so runs can find it:
+        agentcron service install
+    EOS
   end
 
   test do
